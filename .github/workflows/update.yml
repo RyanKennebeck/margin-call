@@ -38,6 +38,13 @@ jobs:
         run: |
           python scripts/fetch_data.py
 
+      - name: Run cyber fetcher
+        env:
+          SEC_UA:     ${{ secrets.SEC_UA }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          python scripts/fetch_cyber.py
+
       - name: Commit updated data
         run: |
           git config --local user.email "action@github.com"
