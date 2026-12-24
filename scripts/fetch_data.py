@@ -41,6 +41,7 @@ INDICATORS = {
         "tier": 1,
         "tier_label": "Early Warning",
         "direction": "higher_is_worse",
+        "scale": 100,  # FRED reports this OAS in percent; store as basis points
         "thresholds": {
             "safe":     300,
             "watch":    450,
@@ -59,6 +60,7 @@ INDICATORS = {
         "tier": 3,
         "tier_label": "Systemic",
         "direction": "higher_is_worse",
+        "scale": 100,  # FRED reports this OAS in percent; store as basis points
         "thresholds": {
             "safe":     120,
             "watch":    200,
@@ -544,6 +546,14 @@ def main():
         if value is None:
             print(f"  → No value returned")
             continue
+
+        # Unit scaling (e.g. FRED percent → basis points for credit spreads)
+        scale = indicator.get("scale")
+        if scale:
+            value = round(value * scale, 2)
+            if result.get("previous_value") is not None:
+                result["previous_value"] = round(result["previous_value"] * scale, 2)
+            result["raw_value"] = value
 
         status = evaluate_threshold(key, indicator, value)
         print(f"  → Value: {value} {indicator['unit']} | Status: {status.upper()}")
