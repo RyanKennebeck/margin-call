@@ -1,17 +1,18 @@
 {
   "last_updated": "2026-12-24T14:44:37.719418+00:00",
   "meta": {
-    "total_indicators": 10,
+    "total_indicators": 16,
     "auto_indicators": 7,
     "manual_indicators": 3,
     "active_alerts": 0,
-    "crisis_sequence_step": 1
+    "crisis_sequence_step": 1,
+    "cyber_indicators": 6
   },
   "indicators": {
     "hy_spread": {
-      "value": 3.58,
-      "raw_value": 3.58,
-      "previous_value": 3.57,
+      "value": 358.0,
+      "raw_value": 358.0,
+      "previous_value": 357.0,
       "date": "2026-12-22",
       "status": "safe",
       "manual": false,
@@ -31,9 +32,9 @@
       "direction": "higher_is_worse"
     },
     "ig_spread": {
-      "value": 0.97,
-      "raw_value": 0.97,
-      "previous_value": 0.96,
+      "value": 97.0,
+      "raw_value": 97.0,
+      "previous_value": 96.0,
       "date": "2026-12-22",
       "status": "safe",
       "manual": false,
@@ -227,6 +228,126 @@
       "direction": "higher_is_worse",
       "manual_instructions": "Search SEC EDGAR for 10-Q filings from KEY, RF, TFC, NYCB. Find Provision for Credit Losses. Calculate % QoQ change. Enter highest value.",
       "manual_source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-Q"
+    },
+    "cisa_kev_additions": {
+      "value": null,
+      "status": "unknown",
+      "last_updated": null,
+      "unit": "CVEs",
+      "name": "Actively-Exploited Vulns (CISA KEV, 30d)",
+      "description": "Flaws that attackers are actively using, newly added to CISA's catalog over the last 30 days. A bank that is cutting costs and putting off maintenance gets to these last.",
+      "tier": 4,
+      "tier_label": "Operational Contagion",
+      "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "thresholds": {
+        "safe": 15,
+        "watch": 25,
+        "danger": 40,
+        "critical": 60
+      },
+      "direction": "higher_is_worse",
+      "manual": false
+    },
+    "sec_cyber_8k": {
+      "value": null,
+      "status": "unknown",
+      "last_updated": null,
+      "unit": "filings",
+      "name": "SEC Material Cyber-Incident Filings (90d)",
+      "description": "Material cybersecurity incidents that public companies had to report to the SEC on an 8-K over the last 90 days. These are the breaches big enough to move a stock.",
+      "tier": 4,
+      "tier_label": "Operational Contagion",
+      "source_url": "https://efts.sec.gov/LATEST/search-index?q=%22Material+Cybersecurity+Incidents%22&forms=8-K",
+      "thresholds": {
+        "safe": 12,
+        "watch": 20,
+        "danger": 30,
+        "critical": 45
+      },
+      "direction": "higher_is_worse",
+      "manual": false
+    },
+    "fs_ransomware_victims": {
+      "value": null,
+      "status": "unknown",
+      "last_updated": null,
+      "unit": "orgs",
+      "name": "Financial-Sector Ransomware Victims (90d)",
+      "description": "Banks, insurers, and financial firms newly named on ransomware leak sites in the last 90 days. A distracted, cash-strapped firm is an easier target.",
+      "tier": 4,
+      "tier_label": "Operational Contagion",
+      "source_url": "https://www.ransomware.live/recentvictims",
+      "thresholds": {
+        "safe": 10,
+        "watch": 20,
+        "danger": 35,
+        "critical": 50
+      },
+      "direction": "higher_is_worse",
+      "manual": false
+    },
+    "fs_breach_disclosures": {
+      "value": null,
+      "status": "unknown",
+      "last_updated": null,
+      "unit": "filings",
+      "name": "Financial-sector breach disclosures (90d)",
+      "description": "Breach and ransomware notices filed by banks and their vendors with state AGs over the trailing 90 days.",
+      "tier": 4,
+      "tier_label": "Operational Contagion",
+      "source_url": "https://oag.ca.gov/privacy/databreach/list",
+      "thresholds": {
+        "safe": 15,
+        "watch": 30,
+        "danger": 50,
+        "critical": 75
+      },
+      "direction": "higher_is_worse",
+      "manual": true,
+      "manual_instructions": "Count financial-sector entries across the CA / WA / ME AG and HHS breach registries for the last 90 days.",
+      "manual_source": "https://oag.ca.gov/privacy/databreach/list"
+    },
+    "core_provider_outages": {
+      "value": null,
+      "status": "unknown",
+      "last_updated": null,
+      "unit": "outages",
+      "name": "Core-provider & regional-bank outages (90d)",
+      "description": "Serious IT outages at the big core banking providers (FIS, Fiserv, Jack Henry) and the regionals we watch. When banks stop modernizing, it shows up here first.",
+      "tier": 4,
+      "tier_label": "Operational Contagion",
+      "source_url": "https://downdetector.com",
+      "thresholds": {
+        "safe": 2,
+        "watch": 4,
+        "danger": 7,
+        "critical": 10
+      },
+      "direction": "higher_is_worse",
+      "manual": true,
+      "manual_instructions": "Count reported material outages at core providers and watched regionals over 90 days from status pages / press.",
+      "manual_source": "https://downdetector.com"
+    },
+    "forced_consolidations": {
+      "value": null,
+      "status": "unknown",
+      "last_updated": null,
+      "unit": "deals",
+      "name": "Distressed bank consolidations (YTD)",
+      "description": "Forced or assisted mergers of U.S. banks this year. Every one jams two security setups together into a bigger attack surface, right when everyone is distracted.",
+      "tier": 4,
+      "tier_label": "Operational Contagion",
+      "source_url": "https://www.fdic.gov/bank-failures/failed-bank-list",
+      "thresholds": {
+        "safe": 2,
+        "watch": 5,
+        "danger": 10,
+        "critical": 20
+      },
+      "direction": "higher_is_worse",
+      "manual": true,
+      "manual_instructions": "Count assisted or distressed bank mergers and failures YTD from the FDIC failed-bank list and M&A press.",
+      "manual_source": "https://www.fdic.gov/bank-failures/failed-bank-list"
     }
   }
 }
